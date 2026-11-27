@@ -56,7 +56,7 @@ export type LiveMusic = {
 export type Front = { photo: string; eyebrow: string; title: string; text: string } | null;
 
 type Profile = {
-  HOTEL: { name: string; place: string; legal: string; facilities: string; note: string };
+  HOTEL: { name: string; place: string; legal: string; facilities: string; note: string; bot?: string };
   CONTACT: { address: string; email: string; sales: string; hotline: string; whatsapp: string };
   POLICIES: Record<string, string>;
   FACTS: string[][];

@@ -26,6 +26,7 @@ export const HOTEL = {
   legal: "Hotel White Orchid",
   facilities: "indoor swimming pool, fitness room, restaurant, free Wi-Fi, free parking, room service, 24-hour front desk, concierge",
   note: "Demo website. Room rates and offers are samples.", // shown in the footer when set
+  bot: "OrchidBot", // the chat assistant's name
 };
 
 export const CONTACT = {
@@ -110,7 +111,7 @@ export const ROOMS: Room[] = [
 ];
 
 export const STORY = [
-  { word: "Arrive", title: "On Sea Beach Road, Kolatoli", text: "A glass tower a short walk from the beach, with a 24-hour front desk to welcome you.", photo: P.exterior, bg: "#ece6da" },
+  { word: "Arrive", title: "On Sea Beach Road, Kolatoli", text: "A glass tower a short walk from the beach, with a 24-hour front desk to welcome you.", photo: P.reception, bg: "#ece6da" },
   { word: "Rest", title: "36 rooms and suites", text: "Twin rooms for friends, king rooms for families, suites with their own living room.", photo: P.king2, bg: "#efe7e2" },
   { word: "Savour", title: "Breakfast, the way you like it", text: "Continental, Asian and halal dishes at the buffet, and room service when you'd rather stay in.", photo: P.restaurant, bg: "#eee3d9" },
   { word: "Swim", title: "An indoor pool, rain or shine", text: "Swim any time of year, then unwind in the fitness room or your room.", photo: P.pool, bg: "#e0e8ec" },
@@ -143,19 +144,26 @@ export const OFFERS = [
   },
 ];
 
+// Their own colours: the burgundy padded wall behind reception, the charcoal granite at the door,
+// and the brushed-metal serif of their sign.
 export const THEME: Theme = {
-  serif: "fraunces",
-  paper: "#faf8f4",
-  sand: "#ece6da",
-  ink: "#1c2430",
-  accent: "#2f6f73",
-  accentDark: "#265c60",
-  onAccent: "#f4efe6",
-  deep: "#1f2c45",
-  deepText: "#efe4cf",
-  warm: "#b4574b",
+  serif: "cormorant",
+  paper: "#faf7f4",
+  sand: "#f1e7e3",
+  ink: "#221a1b",
+  accent: "#7a2430",
+  accentDark: "#611c26",
+  onAccent: "#f5ece4",
+  deep: "#1f1b1c",
+  deepText: "#d9c6a0",
+  warm: "#a8323e",
 };
 
-export const FRONT: Front = null;
+export const FRONT: Front = {
+  photo: P.exterior,
+  eyebrow: "Sea Beach Road · Kolatoli · Cox's Bazar",
+  title: "A glass tower with an indoor pool, by the sea.",
+  text: "36 rooms and suites a short walk from the beach, an indoor pool for any weather, and a front desk that's open all night. Book direct, no middleman.",
+};
 
 export const LIVE_MUSIC: LiveMusic = null;

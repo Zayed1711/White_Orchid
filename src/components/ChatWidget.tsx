@@ -11,7 +11,7 @@ type Msg = { role: "user" | "assistant"; content: string; rooms?: FreeRoom[]; st
 
 const GREETING: Msg = {
   role: "assistant",
-  content: `Hello and welcome to ${HOTEL.name}! Planning a stay by the sea? Tell me who's coming and I'll help you find the right room.`,
+  content: `Hello and welcome to ${HOTEL.name}!${HOTEL.bot ? ` I'm ${HOTEL.bot}.` : ""} Planning a stay by the sea? Tell me who's coming and I'll help you find the right room.`,
 };
 const SUGGESTIONS = ["We're planning a family trip", "It's our honeymoon", "Is there a swimming pool?", "Check dates and prices"];
 const TAG = "[DATES]";
@@ -101,12 +101,12 @@ export function ChatWidget() {
         <div
           id="seagull-chat"
           role="dialog"
-          aria-label={`Chat with ${HOTEL.name}`}
+          aria-label={`Chat with ${HOTEL.bot ?? HOTEL.name}`}
           onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
           className="fixed inset-x-3 bottom-40 z-40 flex max-h-[min(600px,calc(100svh-12rem))] flex-col overflow-hidden rounded-3xl bg-[var(--c-paper)] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-slate-200 sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[380px]"
         >
           <div className="bg-[var(--c-deep)] px-5 py-4 text-[var(--c-deep-text)]">
-            <p className="font-serif text-lg leading-tight">{HOTEL.name} concierge</p>
+            <p className="font-serif text-lg leading-tight">{HOTEL.bot ?? `${HOTEL.name} concierge`}</p>
             <p className="text-xs opacity-80">Here to help you plan your stay</p>
           </div>
 
